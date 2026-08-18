@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>5回ごとに色が変わるカウンター</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
+      transition: background 0.5s ease; /* 色が変わるとき滑らかに */
+    }
+    h1 {
+      font-size: 2.2rem;
+      margin-bottom: 10px;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+    }
+    #count {
+      font-size: 6rem;
+      font-weight: bold;
+      margin: 20px 0;
+      text-shadow: 0 4px 15px rgba(0,0,0,0.3);
+      transition: transform 0.2s;
+    }
+    button {
+      font-size: 1.6rem;
+      padding: 16px 50px;
+      border: none;
+      border-radius: 50px;
+      background: white;
+      color: #333;
+      cursor: pointer;
+      font-weight: bold;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    button:hover {
+      transform: scale(1.07);
+      box-shadow: 0 12px 25px rgba(0,0,0,0.3);
+    }
+    button:active {
+      transform: scale(0.95);
+    }
+    .info {
+      margin-top: 30px;
+      font-size: 1.1rem;
+      opacity: 0.9;
+    }
+  </style>
+</head>
+<body>
+  <h1>クリックカウンター</h1>
+  <div id="count">0</div>
+  <button onclick="increment()">クリック！</button>
+  <p class="info">5回ごとに色が変わります</p>
+
+  <script>
+    let count = 0;
+
+    // ランダムな綺麗な色を作る関数
+    function getRandomColor() {
+      const colors = [
+        ['#667eea', '#764ba2'],
+        ['#f093fb', '#f5576c'],
+        ['#4facfe', '#00f2fe'],
+        ['#43e97b', '#38f9d7'],
+        ['#fa709a', '#fee140'],
+        ['#a18cd1', '#fbc2eb'],
+        ['#ff9a9e', '#fad0c4'],
+        ['#a1c4fd', '#c2e9fb'],
+        ['#ffecd2', '#fcb69f'],
+        ['#84fab0', '#8fd3f4']
+      ];
+      return colors[Math.floor(Math.random() * colors.length)];
+    }
+
+    function increment() {
+      count++;
+      const countElement = document.getElementById('count');
+      countElement.textContent = count;
+
+      // ちょっと弾むアニメーション
+      countElement.style.transform = 'scale(1.2)';
+      setTimeout(() => {
+        countElement.style.transform = 'scale(1)';
+      }, 150);
+
+      // 5回ごとに色を変更
+      if (count % 5 === 0) {
+        const [color1, color2] = getRandomColor();
+        document.body.style.background = `linear-gradient(135deg, ${color1}, ${color2})`;
+      }
+    }
+  </script>
+</body>
+</html>
